@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safecast: A Decade of Global Citizen Science Workshops</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      :root {
+        --primary: #1e3a8a;
+        --secondary: #f59e0b;
+        --accent: #10b981;
+        --neutral: #374151;
+        --base-100: #ffffff;
+        --base-200: #f8fafc;
+        --base-300: #e2e8f0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--neutral);
+        overflow-x: hidden;
+      }
+
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      .hero-overlay {
+        background: linear-gradient(
+          135deg,
+          rgba(30, 58, 138, 0.8) 0%,
+          rgba(16, 185, 129, 0.6) 100%
+        );
+      }
+
+      .toc-fixed {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 280px;
+        background: var(--base-100);
+        border-right: 1px solid var(--base-300);
+        overflow-y: auto;
+        z-index: 50;
+        padding: 2rem 1.5rem;
+      }
+
+      .main-content {
+        margin-left: 280px;
+        min-height: 100vh;
+      }
+
+      .toc-link {
+        display: block;
+        padding: 0.5rem 0;
+        color: var(--neutral);
+        text-decoration: none;
+        border-left: 3px solid transparent;
+        padding-left: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .toc-link:hover,
+      .toc-link.active {
+        color: var(--primary);
+        border-left-color: var(--primary);
+        background: rgba(30, 58, 138, 0.05);
+      }
+
+      .toc-link.sub {
+        font-size: 0.875rem;
+        padding-left: 2rem;
+        color: #6b7280;
+      }
+
+      .section-divider {
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--primary),
+          var(--accent),
+          transparent
+        );
+        margin: 3rem 0;
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 12px;
+        height: 12px;
+        background: var(--secondary);
+        border-radius: 50%;
+        border: 3px solid var(--base-100);
+        box-shadow: 0 0 0 3px var(--primary);
+      }
+
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 1.5rem;
+        width: 2px;
+        height: calc(100% + 1rem);
+        background: var(--base-300);
+      }
+
+      .timeline-item:last-child::after {
+        display: none;
+      }
+
+      .bento-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .bento-item {
+        background: var(--base-200);
+        border-radius: 12px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .citation {
+        display: inline-block;
+        background: var(--secondary);
+        color: white;
+        padding: 0.125rem 0.375rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-decoration: none;
+        margin: 0 0.125rem;
+        transition: all 0.2s ease;
+      }
+
+      .citation:hover {
+        background: var(--primary);
+        transform: translateY(-1px);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--base-300);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        display: block;
+      }
+
+      .pull-quote {
+        font-size: 1.25rem;
+        font-style: italic;
+        color: var(--primary);
+        border-left: 4px solid var(--secondary);
+        padding-left: 1.5rem;
+        margin: 2rem 0;
+        background: rgba(245, 158, 11, 0.05);
+        padding: 1.5rem;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 1024px) {
+        .toc-fixed {
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+        }
+
+        .toc-fixed.open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (min-width: 1025px) {
+        .toc-fixed {
+          transform: translateX(0) !important;
+        }
+      }
+
+      .workshop-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid var(--base-300);
+      }
+
+      .workshop-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .workshop-image {
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .period-badge {
+        display: inline-block;
+        background: var(--primary);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 1rem;
+      }
+
+      .location-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--accent);
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-50">
+    <!-- Table of Contents -->
+    <nav class="toc-fixed">
+      <div class="mb-6">
+        <h3 class="serif text-xl font-semibold text-gray-900 mb-4">Contents</h3>
+      </div>
+
+      <div class="space-y-1">
+        <a href="#hero" class="toc-link">Introduction</a>
+        <a href="#executive-summary" class="toc-link">Executive Summary</a>
+        <a href="#foundational-period" class="toc-link"
+          >1. Foundational Period (2011-2014)</a
+        >
+        <a href="#genesis" class="toc-link sub">1.1 The Genesis</a>
+        <a href="#early-workshops" class="toc-link sub">1.2 Early Workshops</a>
+        <a href="#global-expansion" class="toc-link sub"
+          >1.3 Global Expansion</a
+        >
+        <a href="#major-conferences" class="toc-link"
+          >2. Major Conferences (2015-2017)</a
+        >
+        <a href="#conference-2015" class="toc-link sub"
+          >2.1 Safecast Conference 2015</a
+        >
+        <a href="#continued-workshops" class="toc-link sub"
+          >2.2 Continued Workshops</a
+        >
+        <a href="#focused-workshops" class="toc-link sub"
+          >2.3 Focused Workshops</a
+        >
+        <a href="#diverse-events" class="toc-link sub">2.4 Diverse Events</a>
+        <a href="#community-building" class="toc-link"
+          >3. Community Building (2018-2025)</a
+        >
+        <a href="#workshops-japan" class="toc-link sub">3.1 Japan Workshops</a>
+        <a href="#online-events" class="toc-link sub">3.2 Online Transition</a>
+        <a href="#recent-collaborations" class="toc-link sub"
+          >3.3 Recent Collaborations</a
+        >
+        <a href="#workshop-formats" class="toc-link">4. Workshop Formats</a>
+        <a href="#hardware-workshops" class="toc-link sub"
+          >4.1 Hardware Workshops</a
+        >
+        <a href="#educational-sessions" class="toc-link sub"
+          >4.2 Educational Sessions</a
+        >
+        <a href="#network-events" class="toc-link sub">4.3 Network Events</a>
+        <a href="#conclusion" class="toc-link">Conclusion</a>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="lg:hidden fixed top-4 left-4 z-50 bg-white p-2 rounded-lg shadow-lg"
+      onclick="toggleTOC()"
+    >
+      <i class="fas fa-bars text-gray-700"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section id="hero" class="relative min-h-screen flex items-center">
+        <div class="absolute inset-0">
+          <img
+            src="https://kimi-web-img.moonshot.cn/img/trueprepper.com/cf84b9cbf41c240dab312da13e048034159013ee.jpg"
+            alt="Citizen scientists measuring radiation with handheld devices"
+            class="w-full h-full object-cover"
+            size="large"
+            aspect="wide"
+            style="photo"
+            query="citizen science radiation monitoring"
+            referrerpolicy="no-referrer"
+            data-modified="1"
+            data-score="0.00"
+          />
+          <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto px-4 md:px-8 py-16">
+          <div class="bento-grid">
+            <div class="bento-item bg-white/95 backdrop-blur-sm">
+              <h1
+                class="serif text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6"
+              >
+                <span class="italic text-blue-800">Safecast:</span>
+                <br />
+                A Decade of Global
+                <br />
+                <span class="text-emerald-600">Citizen Science</span>
+                <br />
+                Workshops
+              </h1>
+              <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                From the aftermath of Fukushima to a worldwide movement, explore
+                how hundreds of workshops across six continents built a global
+                community of environmental monitoring.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <div class="location-tag">
+                  <i class="fas fa-globe text-sm"></i>
+                  Global Reach
+                </div>
+                <div class="location-tag">
+                  <i class="fas fa-calendar text-sm"></i>
+                  2011-2025
+                </div>
+                <div class="location-tag">
+                  <i class="fas fa-users text-sm"></i>
+                  Community-Driven
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bento-item bg-white/95 backdrop-blur-sm">
+                <div class="text-3xl font-bold text-blue-800 mb-2">15+</div>
+                <div class="text-sm text-gray-600">Countries</div>
+              </div>
+              <div class="bento-item bg-white/95 backdrop-blur-sm">
+                <div class="text-3xl font-bold text-emerald-600 mb-2">100+</div>
+                <div class="text-sm text-gray-600">Workshops</div>
+              </div>
+              <div class="bento-item bg-white/95 backdrop-blur-sm">
+                <div class="text-3xl font-bold text-amber-600 mb-2">50M+</div>
+                <div class="text-sm text-gray-600">Data Points</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+          <h2 class="serif text-3xl font-bold text-gray-900 mb-8">
+            Executive Summary
+          </h2>
+
+          <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <div class="lg:col-span-2">
+              <div class="prose prose-lg max-w-none">
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                  Since its inception in 2011, Safecast has organized and
+                  participated in hundreds of workshops, events, and conferences
+                  globally. These activities have ranged from hands-on
+                  hardware-building sessions for the bGeigie and kGeigie
+                  radiation detectors to major international conferences and
+                  online educational programs.
+                </p>
+
+                <p class="text-gray-700 leading-relaxed mb-6">
+                  The events have been held in key locations worldwide,
+                  including Japan, the United States, Taiwan, France, Hong Kong,
+                  and South Korea, and have been instrumental in building a
+                  global community of citizen scientists dedicated to open
+                  environmental data.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-6 rounded-lg">
+              <h3 class="font-semibold text-gray-900 mb-4">Key Highlights</h3>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2">
+                  <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                  100+ workshops across 15+ countries
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                  From Tokyo to Washington D.C.
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                  Hands-on hardware building
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                  Online educational programs
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                  Global community building
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+        </div>
+      </section>
+
+      <!-- Foundational Period -->
+      <section id="foundational-period" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-8">
+          <h2 class="serif text-3xl font-bold text-gray-900 mb-12">
+            1. Foundational Period and Early Workshops (2011-2014)
+          </h2>
+
+          <!-- Genesis -->
+          <div id="genesis" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              1.1 The Genesis of Safecast (2011)
+            </h3>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-8">
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-4">
+                  Formation in Response to Fukushima Disaster
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  The Safecast project was born out of a critical need for
+                  transparent and accessible environmental data in the immediate
+                  aftermath of the March 11, 2011, Tohoku earthquake and tsunami
+                  <a
+                    href="https://safecast.org/history-of-safecast/"
+                    class="citation"
+                    target="_blank"
+                    >198</a
+                  >.
+                </p>
+
+                <div class="pull-quote">
+                  &#34;The lack of reliable, publicly available radiation data
+                  created a climate of fear and uncertainty.&#34;
+                </div>
+
+                <p class="text-gray-700 mb-4">
+                  In the days following the disaster, a group of concerned
+                  individuals initiated an email thread to check on friends and
+                  family. As the nuclear plant situation deteriorated, the
+                  conversation shifted to radiation exposure and the need for
+                  reliable data
+                  <a
+                    href="https://safecast.org/history-of-safecast/"
+                    class="citation"
+                    target="_blank"
+                    >198</a
+                  >.
+                </p>
+              </div>
+
+              <div>
+                <img
+                  src="https://kimi-web-img.moonshot.cn/img/miro.medium.com/2a5c2cbcf7242d124d7be51ad6cd9925ef86c414.png"
+                  alt="Group discussion at Tokyo Hackerspace in 2011"
+                  class="w-full h-64 object-cover rounded-lg shadow-md"
+                  size="medium"
+                  aspect="wide"
+                  style="photo"
+                  query="Tokyo Hackerspace meeting 2011"
+                  referrerpolicy="no-referrer"
+                  data-modified="1"
+                  data-score="0.00"
+                />
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-sm mb-8">
+              <h4 class="font-semibold text-gray-900 mb-4">
+                Initial Focus on Radiation Data Collection
+              </h4>
+              <p class="text-gray-700 mb-4">
+                From its inception, Safecast&#39;s primary mission was to create
+                a comprehensive and publicly accessible database of radiation
+                measurements
+                <a
+                  href="https://safecast.org/about/"
+                  class="citation"
+                  target="_blank"
+                  >199</a
+                >. The bGeigie, a mobile radiation sensor, was a key innovation
+                that enabled large-scale data collection
+                <a
+                  href="https://safecast.org/history-of-safecast/"
+                  class="citation"
+                  target="_blank"
+                  >198</a
+                >.
+              </p>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <span class="stat-number">50M+</span>
+                  <div class="text-sm text-gray-600">Data points collected</div>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-number">CC0</span>
+                  <div class="text-sm text-gray-600">Public domain data</div>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-number">Global</span>
+                  <div class="text-sm text-gray-600">API access</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Early Workshops -->
+          <div id="early-workshops" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              1.2 Early Hands-On Workshops in Japan (2012-2013)
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <div class="workshop-card">
+                <div
+                  class="workshop-image"
+                  style="
+                    background-image: url(&#39;https://kimi-img.moonshot.cn/pub/icon/spinner.svg&#39;);
+                  "
+                ></div>
+                <div class="p-6">
+                  <div class="period-badge">2012-2013</div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    bGeigie Building Workshops in Tokyo
+                  </h4>
+                  <p class="text-gray-700 text-sm mb-4">
+                    Immersive educational experiences designed to demystify
+                    radiation and empower participants with knowledge and tools
+                    <a
+                      href="https://safecast.jp/%E3%83%96%E3%83%AD%E3%82%B0/"
+                      class="citation"
+                      target="_blank"
+                      >247</a
+                    >.
+                  </p>
+                  <div class="location-tag">
+                    <i class="fas fa-map-marker-alt text-sm"></i>
+                    Shibuya, Tokyo
+                  </div>
+                </div>
+              </div>
+
+              <div class="workshop-card">
+                <div
+                  class="workshop-image"
+                  style="
+                    background-image: url(&#39;https://kimi-img.moonshot.cn/pub/icon/spinner.svg&#39;);
+                  "
+                ></div>
+                <div class="p-6">
+                  <div class="period-badge">2012-2013</div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    Volunteer Training in Koriyama, Fukushima
+                  </h4>
+                  <p class="text-gray-700 text-sm mb-4">
+                    Specifically tailored for local residents grappling with
+                    daily realities of living in contaminated environment
+                    <a
+                      href="https://politas.jp/features/4/article/354"
+                      class="citation"
+                      target="_blank"
+                      >251</a
+                    >.
+                  </p>
+                  <div class="location-tag">
+                    <i class="fas fa-map-marker-alt text-sm"></i>
+                    Koriyama, Fukushima
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Global Expansion -->
+          <div id="global-expansion" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              1.3 Initial Global Expansion (2014)
+            </h3>
+
+            <div class="space-y-8">
+              <div class="timeline-item">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                  <div class="flex items-center gap-4 mb-4">
+                    <div class="location-tag">
+                      <i class="fas fa-flag-usa text-sm"></i>
+                      Washington, D.C., USA
+                    </div>
+                    <div class="text-sm text-gray-500">2014</div>
+                  </div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    Workshops in Washington, D.C.
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Aimed at policymakers, scientists, and public to raise
+                    awareness about open data and citizen science
+                    <a
+                      href="https://safecast.org/scc2016/"
+                      class="citation"
+                      target="_blank"
+                      >264</a
+                    >.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                  <div class="flex items-center gap-4 mb-4">
+                    <div class="location-tag">
+                      <i class="fas fa-university text-sm"></i>
+                      Cambridge, USA
+                    </div>
+                    <div class="text-sm text-gray-500">May 2014</div>
+                  </div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    Events in Cambridge
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Week-long hackathon to mount bGeigie Nano on hexacopter
+                    drone for inaccessible area surveys
+                    <a
+                      href="https://safecast.jp/%E3%83%96%E3%83%AD%E3%82%B0/"
+                      class="citation"
+                      target="_blank"
+                      >247</a
+                    >.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                  <div class="flex items-center gap-4 mb-4">
+                    <div class="location-tag">
+                      <i class="fas fa-map-marker-alt text-sm"></i>
+                      Taipei, Taiwan
+                    </div>
+                    <div class="text-sm text-gray-500">2014</div>
+                  </div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    First Workshops in Taipei
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Collaboration with National Chiao Tung University for
+                    students, engineers, and environmental activists
+                    <a
+                      href="https://safecast.org/scc2016/"
+                      class="citation"
+                      target="_blank"
+                      >264</a
+                    >.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                  <div class="flex items-center gap-4 mb-4">
+                    <div class="location-tag">
+                      <i class="fas fa-flag text-sm"></i>
+                      Strasbourg, France
+                    </div>
+                    <div class="text-sm text-gray-500">2014</div>
+                  </div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    European Debut in Strasbourg
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Featured at &#34;Next Big Thing is Not a Thing&#34;
+                    exhibition at Bureau Europa in Maastricht
+                    <a
+                      href="https://safecast.org/scc2016/"
+                      class="citation"
+                      target="_blank"
+                      >264</a
+                    >.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Major Conferences -->
+      <section id="major-conferences" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+          <h2 class="serif text-3xl font-bold text-gray-900 mb-12">
+            2. Major Conferences and Global Outreach (2015-2017)
+          </h2>
+
+          <!-- Conference 2015 -->
+          <div id="conference-2015" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              2.1 Safecast Conference 2015
+            </h3>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-8">
+              <div
+                class="bg-gradient-to-br from-blue-50 to-emerald-50 p-8 rounded-lg"
+              >
+                <h4 class="font-semibold text-gray-900 mb-4">
+                  Main Event in Koriyama, Fukushima
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  March 2015: &#34;Super Presentation in Koriyama: The Future of
+                  Open Data Starting from Fukushima&#34; at Big Palette
+                  Fukushima convention hall
+                  <a
+                    href="https://politas.jp/features/4/article/354"
+                    class="citation"
+                    target="_blank"
+                    >251</a
+                  >.
+                </p>
+
+                <div class="space-y-2 text-sm text-gray-600">
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-user text-blue-600"></i>
+                    Joi Ito, MIT Media Lab Director
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-user text-blue-600"></i>
+                    Kiyoshi Kurokawa, National Diet Commission Chairman
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-users text-blue-600"></i>
+                    Large public audience from across Japan
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-gray-200 p-8 rounded-lg">
+                <h4 class="font-semibold text-gray-900 mb-4">
+                  Associated Workshops in Tokyo
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  Specialized workshops at Digital Garage in Shibuya for
+                  researchers, engineers, and developers
+                  <a
+                    href="https://politas.jp/features/4/article/354"
+                    class="citation"
+                    target="_blank"
+                    >251</a
+                  >.
+                </p>
+
+                <div class="space-y-2 text-sm text-gray-600">
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-tools text-emerald-600"></i>
+                    bGeigie Nano assembly
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-code text-emerald-600"></i>
+                    Software and hardware development
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-video text-emerald-600"></i>
+                    Media coverage by Vice Japan
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Continued Workshops -->
+          <div id="continued-workshops" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              2.2 Continued bGeigie Nano Workshops (2015)
+            </h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="bg-slate-50 p-6 rounded-lg">
+                <div class="location-tag mb-4">
+                  <i class="fas fa-map-marker-alt text-sm"></i>
+                  Tokyo
+                </div>
+                <p class="text-sm text-gray-700">
+                  Regular workshops with local makerspaces and tech companies
+                </p>
+              </div>
+
+              <div class="bg-slate-50 p-6 rounded-lg">
+                <div class="location-tag mb-4">
+                  <i class="fas fa-map-marker-alt text-sm"></i>
+                  Koriyama
+                </div>
+                <p class="text-sm text-gray-700">
+                  Community-focused training for local residents
+                </p>
+              </div>
+
+              <div class="bg-slate-50 p-6 rounded-lg">
+                <div class="location-tag mb-4">
+                  <i class="fas fa-flag-usa text-sm"></i>
+                  Washington D.C.
+                </div>
+                <p class="text-sm text-gray-700">
+                  Policy-focused workshops during international summits
+                </p>
+              </div>
+
+              <div class="bg-slate-50 p-6 rounded-lg">
+                <div class="location-tag mb-4">
+                  <i class="fas fa-flag text-sm"></i>
+                  Strasbourg
+                </div>
+                <p class="text-sm text-gray-700">
+                  European outreach and collaboration building
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Focused Workshops -->
+          <div id="focused-workshops" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              2.3 Focused Workshops in 2016
+            </h3>
+
+            <div class="space-y-6">
+              <div
+                class="bg-white border border-gray-200 p-6 rounded-lg flex items-start gap-6"
+              >
+                <div class="bg-blue-100 p-3 rounded-lg flex-shrink-0">
+                  <i class="fas fa-birthday-cake text-blue-600 text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    5th Anniversary bGeigie Workshop in Tokyo
+                  </h4>
+                  <p class="text-gray-700 text-sm mb-2">
+                    April 2016: Special edition bGeigie Nano kit with
+                    custom-designed top plate
+                    <a
+                      href="https://safecast.jp/bgeigie-nano-5%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%E3%83%A2%E3%83%87%E3%83%AB/"
+                      class="citation"
+                      target="_blank"
+                      >222</a
+                    >.
+                  </p>
+                  <div class="location-tag">
+                    <i class="fas fa-map-marker-alt text-sm"></i>
+                    Tokyo, Japan
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-white border border-gray-200 p-6 rounded-lg flex items-start gap-6"
+              >
+                <div class="bg-emerald-100 p-3 rounded-lg flex-shrink-0">
+                  <i class="fas fa-child text-emerald-600 text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    Mori Kids Summer Radiation Workshop
+                  </h4>
+                  <p class="text-gray-700 text-sm mb-2">
+                    Summer 2016: Fun and engaging radiation education for
+                    children at Mori Art Museum.
+                  </p>
+                  <div class="location-tag">
+                    <i class="fas fa-map-marker-alt text-sm"></i>
+                    Tokyo, Japan
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-white border border-gray-200 p-6 rounded-lg flex items-start gap-6"
+              >
+                <div class="bg-purple-100 p-3 rounded-lg flex-shrink-0">
+                  <i class="fas fa-tools text-purple-600 text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    MTRL Workshop in Kyoto
+                  </h4>
+                  <p class="text-gray-700 text-sm mb-2">
+                    October 2016: Creative space workshop with fabrication tools
+                    <a
+                      href="https://safecast.org/wp-content/uploads/2017/10/safecastreport2017-part1safecastproject-final-171004011228.pdf"
+                      class="citation"
+                      target="_blank"
+                      >192</a
+                    >.
+                  </p>
+                  <div class="location-tag">
+                    <i class="fas fa-map-marker-alt text-sm"></i>
+                    Kyoto, Japan
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diverse Events -->
+          <div id="diverse-events" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              2.4 Diverse Events in 2017
+            </h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="workshop-card">
+                <div class="p-6">
+                  <div class="period-badge">Jan 2017</div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    Safecast Hackathon in Tokyo
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    24-hour collaborative innovation event
+                  </p>
+                </div>
+              </div>
+
+              <div class="workshop-card">
+                <div class="p-6">
+                  <div class="period-badge">Apr 2017</div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    bGeigie Workshop in Hong Kong
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    First official event in Hong Kong
+                  </p>
+                </div>
+              </div>
+
+              <div class="workshop-card">
+                <div class="p-6">
+                  <div class="period-badge">2017</div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    NCTU Workshop in Taipei
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    University collaboration in Taiwan
+                  </p>
+                </div>
+              </div>
+
+              <div class="workshop-card">
+                <div class="p-6">
+                  <div class="period-badge">Jun 2017</div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    MakerBay Workshop in Tokyo
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Makerspace collaboration event
+                  </p>
+                </div>
+              </div>
+
+              <div class="workshop-card">
+                <div class="p-6">
+                  <div class="period-badge">Jul 2017</div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    SAN Workshop in Seoul
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Safecast Asia Network initiative
+                  </p>
+                </div>
+              </div>
+
+              <div class="workshop-card">
+                <div class="p-6">
+                  <div class="period-badge">Aug 2017</div>
+                  <h4 class="font-semibold text-gray-900 mb-2">
+                    Citizen Science Workshops in Hong Kong
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Multiple locations across Hong Kong
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Building -->
+      <section id="community-building" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-8">
+          <h2 class="serif text-3xl font-bold text-gray-900 mb-12">
+            3. Community Building and Educational Programs (2018-2025)
+          </h2>
+
+          <!-- Japan Workshops -->
+          <div id="workshops-japan" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              3.1 Workshops in Japan (2019)
+            </h3>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm">
+              <h4 class="font-semibold text-gray-900 mb-4">
+                Citizen Science and bGeigie Nano Workshops in Aizu, Fukushima
+              </h4>
+
+              <div class="grid lg:grid-cols-2 gap-8 mb-6">
+                <div>
+                  <p class="text-gray-700 mb-4">
+                    December 2019: Two significant workshops in Aizu, Fukushima,
+                    demonstrating the evolution of Safecast&#39;s outreach
+                    efforts from informal discussions into structured
+                    educational programs
+                    <a
+                      href="https://safecast.org/safecast-workshops-in-aizu-fukushima/"
+                      class="citation"
+                      target="_blank"
+                      >114</a
+                    >.
+                  </p>
+
+                  <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                      <i class="fas fa-school text-blue-600 mt-1"></i>
+                      <div>
+                        <div class="font-medium text-gray-900">
+                          Nishiaizu Art Village
+                        </div>
+                        <div class="text-sm text-gray-600">
+                          Community engagement with Pointcast installation
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                      <i class="fas fa-university text-emerald-600 mt-1"></i>
+                      <div>
+                        <div class="font-medium text-gray-900">
+                          University of Aizu
+                        </div>
+                        <div class="text-sm text-gray-600">
+                          CLSA-sponsored educational activities
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <img
+                    src="https://kimi-web-img.moonshot.cn/img/safecast.org/f630244c0064585f32ebc0c4e1b373cce01f9fbd.jpg"
+                    alt="Students building radiation detectors at Safecast workshop"
+                    class="w-full h-48 object-cover rounded-lg"
+                    size="medium"
+                    aspect="wide"
+                    style="photo"
+                    query="students building radiation detectors"
+                    referrerpolicy="no-referrer"
+                    data-modified="1"
+                    data-score="0.00"
+                  />
+                </div>
+              </div>
+
+              <div class="bg-slate-50 p-6 rounded-lg">
+                <h5 class="font-medium text-gray-900 mb-3">Workshop Formats</h5>
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <div class="font-medium text-blue-800 mb-2">
+                      Basic Citizen Science
+                    </div>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                      <li>• Introduction to citizen science concepts</li>
+                      <li>• Basics of radiation hands-on session</li>
+                      <li>• kGeigie detector building</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="font-medium text-emerald-800 mb-2">
+                      Advanced bGeigie Nano
+                    </div>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                      <li>• Sophisticated device construction</li>
+                      <li>• Data quality and calibration</li>
+                      <li>• Global volunteer empowerment</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Online Transition -->
+          <div id="online-events" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              3.2 Transition to Online and Hybrid Events (2020-2021)
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                  <i class="fas fa-laptop text-blue-600 text-2xl"></i>
+                  <h4 class="font-semibold text-gray-900">
+                    Virtual Summer Workshops for Kids
+                  </h4>
+                </div>
+                <p class="text-gray-700 text-sm mb-4">
+                  COVID-19 adaptation with interactive online activities, live
+                  demonstrations, and virtual lab tours reaching global
+                  audience.
+                </p>
+                <div class="location-tag">
+                  <i class="fas fa-globe text-sm"></i>
+                  Global Reach
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                  <i class="fas fa-birthday-cake text-emerald-600 text-2xl"></i>
+                  <h4 class="font-semibold text-gray-900">
+                    10th Anniversary Online Event
+                  </h4>
+                </div>
+                <p class="text-gray-700 text-sm mb-4">
+                  March 13, 2021: Day-long global livestream with live reports
+                  from Fukushima and global community participation
+                  <a
+                    href="https://safecast.org/safecast-10th-anniversary-online-event/"
+                    class="citation"
+                    target="_blank"
+                    >138</a
+                  >.
+                </p>
+                <div class="location-tag">
+                  <i class="fas fa-calendar text-sm"></i>
+                  March 13, 2021
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Collaborations -->
+          <div id="recent-collaborations" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              3.3 Recent Workshops and Collaborations (2022-2025)
+            </h3>
+
+            <div class="space-y-6">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="font-semibold text-gray-900 mb-3">
+                  Field Trips for International Students
+                </h4>
+                <p class="text-gray-700 text-sm mb-3">
+                  Unique educational experiences combining lab visits, hands-on
+                  workshops, and Fukushima region data-gathering tours for
+                  global student groups.
+                </p>
+                <div class="location-tag">
+                  <i class="fas fa-graduation-cap text-sm"></i>
+                  Educational Programs
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="font-semibold text-gray-900 mb-3">
+                  Partnerships with FabCafe and Loftwork in Taiwan
+                </h4>
+                <p class="text-gray-700 text-sm mb-3">
+                  Long-standing collaborations providing platforms for engaging
+                  with local tech and maker communities, hosting workshops,
+                  events, and exhibitions.
+                </p>
+                <div class="location-tag">
+                  <i class="fas fa-handshake text-sm"></i>
+                  Strategic Partnerships
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h4 class="font-semibold text-gray-900 mb-3">
+                  Visits and Talks with External Organizations
+                </h4>
+                <p class="text-gray-700 text-sm mb-3">
+                  Engagement with universities, research institutions,
+                  government agencies, and non-profits to share knowledge and
+                  build new collaborations.
+                </p>
+                <div class="location-tag">
+                  <i class="fas fa-network-wired text-sm"></i>
+                  Network Building
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workshop Formats -->
+      <section id="workshop-formats" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+          <h2 class="serif text-3xl font-bold text-gray-900 mb-12">
+            4. Workshop Formats and Key Activities
+          </h2>
+
+          <!-- Hardware Workshops -->
+          <div id="hardware-workshops" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              4.1 Hands-On Hardware Workshops
+            </h3>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div
+                class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-lg"
+              >
+                <div class="flex items-center gap-3 mb-4">
+                  <i class="fas fa-microchip text-blue-600 text-2xl"></i>
+                  <h4 class="font-semibold text-gray-900">
+                    bGeigie Nano Building Workshops
+                  </h4>
+                </div>
+                <p class="text-gray-700 text-sm mb-4">
+                  Cornerstone of Safecast&#39;s hands-on educational strategy,
+                  empowering participants to build sophisticated mobile
+                  radiation monitoring devices
+                  <a
+                    href="https://safecast.org/safecast-workshops-in-aizu-fukushima/"
+                    class="citation"
+                    target="_blank"
+                    >114</a
+                  >.
+                </p>
+
+                <div class="space-y-2 text-sm text-gray-600">
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-blue-500"></i>
+                    Principles of radiation detection
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-blue-500"></i>
+                    Device component functionality
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-blue-500"></i>
+                    Data quality and calibration
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-emerald-50 to-green-50 p-8 rounded-lg"
+              >
+                <div class="flex items-center gap-3 mb-4">
+                  <i class="fas fa-tools text-emerald-600 text-2xl"></i>
+                  <h4 class="font-semibold text-gray-900">
+                    kGeigie Radiation Detector Assembly
+                  </h4>
+                </div>
+                <p class="text-gray-700 text-sm mb-4">
+                  Fundamental component for educational outreach with simpler,
+                  more affordable devices suitable for family-oriented events
+                  and introductory workshops
+                  <a
+                    href="https://safecast.org/safecast-workshops-in-aizu-fukushima/"
+                    class="citation"
+                    target="_blank"
+                    >114</a
+                  >.
+                </p>
+
+                <div class="space-y-2 text-sm text-gray-600">
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-emerald-500"></i>
+                    Accessible assembly process
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-emerald-500"></i>
+                    Educational tool for all ages
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-emerald-500"></i>
+                    Gateway to citizen science
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Educational Sessions -->
+          <div id="educational-sessions" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              4.2 Educational and Training Sessions
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white border border-gray-200 p-6 rounded-lg">
+                <div class="bg-purple-100 p-3 rounded-lg mb-4 inline-block">
+                  <i class="fas fa-lightbulb text-purple-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-3">
+                  Citizen Science Ideation
+                </h4>
+                <p class="text-gray-700 text-sm mb-3">
+                  Fostering understanding of community-driven scientific
+                  research principles and potential through interactive
+                  discussions
+                  <a
+                    href="https://safecast.org/category/events/"
+                    class="citation"
+                    target="_blank"
+                    >91</a
+                  >.
+                </p>
+                <div class="text-xs text-gray-500">
+                  Interactive • Philosophical • Empowering
+                </div>
+              </div>
+
+              <div class="bg-white border border-gray-200 p-6 rounded-lg">
+                <div class="bg-orange-100 p-3 rounded-lg mb-4 inline-block">
+                  <i class="fas fa-radiation text-orange-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-3">
+                  Basic Radiation Principles
+                </h4>
+                <p class="text-gray-700 text-sm mb-3">
+                  Demystifying radiation through fundamental concepts,
+                  measurement units, and hands-on experience with Geiger
+                  counters.
+                </p>
+                <div class="text-xs text-gray-500">
+                  Foundational • Practical • Engaging
+                </div>
+              </div>
+
+              <div class="bg-white border border-gray-200 p-6 rounded-lg">
+                <div class="bg-teal-100 p-3 rounded-lg mb-4 inline-block">
+                  <i class="fas fa-map-marked-alt text-teal-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-3">
+                  Data Collection &amp; Mapping
+                </h4>
+                <p class="text-gray-700 text-sm mb-3">
+                  Training in systematic data collection, survey planning, and
+                  quality control for reliable environmental mapping
+                  <a
+                    href="https://www.tokyoips.com/2022/04/01/safecast-filed-trip/"
+                    class="citation"
+                    target="_blank"
+                    >111</a
+                  >.
+                </p>
+                <div class="text-xs text-gray-500">
+                  Technical • Systematic • Quality-focused
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Network Events -->
+          <div id="network-events" class="mb-16">
+            <h3 class="serif text-2xl font-semibold text-gray-900 mb-8">
+              4.3 Community and Network Events
+            </h3>
+
+            <div class="space-y-8">
+              <div
+                class="bg-gradient-to-r from-indigo-50 to-purple-50 p-8 rounded-lg"
+              >
+                <h4 class="font-semibold text-gray-900 mb-4">
+                  Safecast Hackathons
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  Intensive collaborative events bringing together programmers,
+                  designers, and creative individuals to work on technical
+                  challenges and improve data infrastructure.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm"
+                    >24-hour events</span
+                  >
+                  <span
+                    class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+                    >API development</span
+                  >
+                  <span
+                    class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm"
+                    >Web platforms</span
+                  >
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-r from-emerald-50 to-green-50 p-8 rounded-lg"
+              >
+                <h4 class="font-semibold text-gray-900 mb-4">
+                  Safecast Asia Network (SAN) Events
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  Strategic initiative to formalize connections between
+                  volunteer groups across Asia, including workshops,
+                  data-gathering tours, and networking sessions
+                  <a
+                    href="https://safecast.org/safecast-in-hong-kong-asia-network-kick-off-and-radiation-workshops/"
+                    class="citation"
+                    target="_blank"
+                    >110</a
+                  >.
+                </p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div class="text-center">
+                    <div class="location-tag">Taiwan</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="location-tag">Hong Kong</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="location-tag">Seoul</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="location-tag">Singapore</div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-r from-amber-50 to-yellow-50 p-8 rounded-lg"
+              >
+                <h4 class="font-semibold text-gray-900 mb-4">
+                  Anniversary Conferences and Celebrations
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  Major milestones marking project achievements, featuring
+                  diverse speakers, workshops, panel discussions, and community
+                  building activities.
+                </p>
+                <div class="flex items-center gap-4 text-sm text-gray-600">
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-calendar text-amber-600"></i>
+                    5th Anniversary (2016)
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-calendar text-amber-600"></i>
+                    10th Anniversary (2021)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion -->
+      <section id="conclusion" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-8">
+          <h2 class="serif text-3xl font-bold text-gray-900 mb-8">
+            Conclusion
+          </h2>
+
+          <div class="max-w-4xl mx-auto">
+            <div class="bg-white p-8 rounded-lg shadow-sm mb-8">
+              <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                Over the past decade, Safecast has demonstrated the power of
+                community-driven science through its extensive global workshop
+                program. From humble beginnings in Tokyo hackerspaces to major
+                international conferences, these events have been instrumental
+                in building a worldwide network of citizen scientists committed
+                to open environmental data.
+              </p>
+
+              <p class="text-gray-700 leading-relaxed mb-6">
+                The evolution from emergency response to structured educational
+                programs reflects the project&#39;s maturation and its growing
+                impact on environmental monitoring practices worldwide. Through
+                hands-on hardware workshops, educational sessions, and
+                community-building events, Safecast has empowered thousands of
+                individuals to become active participants in scientific data
+                collection.
+              </p>
+
+              <div
+                class="bg-gradient-to-r from-blue-50 to-emerald-50 p-6 rounded-lg"
+              >
+                <h3 class="font-semibold text-gray-900 mb-4">
+                  Key Achievements
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <ul class="space-y-2 text-sm text-gray-700">
+                    <li class="flex items-start gap-2">
+                      <i class="fas fa-check text-blue-600 mt-1"></i>
+                      Built global volunteer network across 15+ countries
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fas fa-check text-blue-600 mt-1"></i>
+                      Developed scalable workshop methodologies
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fas fa-check text-blue-600 mt-1"></i>
+                      Created accessible citizen science tools
+                    </li>
+                  </ul>
+                  <ul class="space-y-2 text-sm text-gray-700">
+                    <li class="flex items-start gap-2">
+                      <i class="fas fa-check text-emerald-600 mt-1"></i>
+                      Established educational programs for all ages
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fas fa-check text-emerald-600 mt-1"></i>
+                      Fostered international collaboration
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fas fa-check text-emerald-600 mt-1"></i>
+                      Adapted to virtual formats during pandemic
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <img
+                src="https://kimi-web-img.moonshot.cn/img/erc.europa.eu/770056e97fc50e8246de4c17ae654f6190ec2fb6.png"
+                alt="Diverse group of citizen scientists collaborating at an environmental workshop"
+                class="w-full max-w-2xl mx-auto h-64 object-cover rounded-lg shadow-md"
+                size="medium"
+                aspect="wide"
+                style="photo"
+                query="citizen science workshop group collaboration"
+                referrerpolicy="no-referrer"
+                data-modified="1"
+                data-score="0.00"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Mobile TOC Toggle
+      function toggleTOC() {
+        const toc = document.querySelector(".toc-fixed");
+        toc.classList.toggle("open");
+      }
+
+      // Smooth scrolling for TOC links
+      document.querySelectorAll(".toc-link").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+          // Close mobile TOC
+          if (window.innerWidth <= 1024) {
+            document.querySelector(".toc-fixed").classList.remove("open");
+          }
+        });
+      });
+
+      // Active TOC link highlighting
+      window.addEventListener("scroll", function () {
+        const sections = document.querySelectorAll("section[id]");
+        const tocLinks = document.querySelectorAll(".toc-link");
+
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (window.pageYOffset >= sectionTop - 200) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        tocLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // Close mobile TOC when clicking outside
+      document.addEventListener("click", function (e) {
+        const toc = document.querySelector(".toc-fixed");
+        const toggleBtn = document.querySelector(
+          'button[onclick="toggleTOC()"]',
+        );
+
+        if (
+          window.innerWidth <= 1024 &&
+          !toc.contains(e.target) &&
+          !toggleBtn.contains(e.target) &&
+          toc.classList.contains("open")
+        ) {
+          toc.classList.remove("open");
+        }
+      });
+    </script>
+  </body>
+</html>
